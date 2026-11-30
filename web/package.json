@@ -1,0 +1,22 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node generer-statique.js",
+    "preview": "node -e \"require('express')().use(require('express').static('dist')).listen(4173, '127.0.0.1', () => console.log('Site disponible sur http://localhost:4173'))\"",
+    "check": "node --check server.js && node --check generer-statique.js && node --check pannes.js && node --check comptes.js && node --check flux-partages.js && node --check images.js && node --check public/app.js",
+    "test": "node --test pannes.test.js flux-partages.test.js images.test.js statique.test.js interface.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0",
+    "puppeteer-core": "^25.17.0",
+    "rss-parser": "^3.13.0"
+  }
+}

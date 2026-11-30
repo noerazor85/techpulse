@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TechPulse</title>
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navigation et filtres">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">TP</span>
+      <div>
+        <h1>TechPulse</h1>
+        <p>Votre veille tech</p>
+      </div>
+    </div>
+
+  <nav id="articleToolbar" class="toolbar" aria-label="Filtres des actualités">
+    <span class="sidebar-label">Ma bibliothèque</span>
+    <div class="chips">
+      <button id="favoris" class="chip">★ Favoris</button>
+      <button id="historique" class="chip" type="button" aria-pressed="false">◷ Historique</button>
+    </div>
+
+    <span class="sidebar-label filter-label">Explorer</span>
+    <div class="dropdowns">
+      <div class="dd">
+        <button class="menu-btn" data-menu="sites" aria-haspopup="true" aria-expanded="false">
+          <span>Sources</span>
+          <em id="sitesBadge" class="badge"></em>
+          <span class="chev">▾</span>
+        </button>
+        <div id="sites" class="menu-list">
+          <div class="list-tools">
+            <input class="menu-search" type="search" placeholder="Filtrer">
+            <button type="button" class="link-btn" data-clear="sites">Tout effacer</button>
+          </div>
+          <div class="list-items"></div>
+        </div>
+      </div>
+
+      <div class="dd">
+        <button class="menu-btn" data-menu="categories" aria-haspopup="true" aria-expanded="false">
+          <span>Catégories</span>
+          <em id="categoriesBadge" class="badge"></em>
+          <span class="chev">▾</span>
+        </button>
+        <div id="categories" class="menu-list">
+          <div class="list-tools">
+            <input class="menu-search" type="search" placeholder="Filtrer">
+            <button type="button" class="link-btn" data-clear="categories">Tout effacer</button>
+          </div>
+          <div class="list-items"></div>
+        </div>
+      </div>
+
+      <div class="dd">
+        <button class="menu-btn" data-menu="filters" aria-haspopup="true" aria-expanded="false">
+          <span>Filtres et tri</span>
+          <em id="filtersBadge" class="badge"></em>
+          <span class="chev">▾</span>
+        </button>
+        <div id="filters" class="menu-list filters">
+          <label for="nouveaute">Nouveauté</label>
+          <select id="nouveaute">
+            <option value="all">Tous les articles</option>
+            <option value="new">Articles nouveaux</option>
+            <option value="old">Articles plus anciens</option>
+          </select>
+
+          <label for="lecture">Lecture</label>
+          <select id="lecture">
+            <option value="all">Tous les articles</option>
+            <option value="unread">Non lus</option>
+            <option value="read">Lus</option>
+          </select>
+
+          <label for="periode">Période</label>
+          <select id="periode">
+            <option value="all">Toutes les périodes</option>
+            <option value="today">Aujourd'hui</option>
+            <option value="yesterday">Hier</option>
+            <option value="three">3 derniers jours</option>
+            <option value="week">7 derniers jours</option>
+          </select>
+
+          <label for="tri">Ordre</label>
+          <select id="tri">
+            <option value="recent">Plus récent</option>
+            <option value="old">Plus ancien</option>
+            <option value="popular">Plus populaire</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button id="compact" class="chip" type="button" aria-pressed="false" title="Afficher les articles en mode compact">Vue compacte</button>
+    <button id="reset" class="ghost">Réinitialiser</button>
+  </nav>
+  </aside>
+
+  <header class="topbar">
+    <div class="search">
+      <span class="search-icon">⌕</span>
+      <input id="recherche" type="search" placeholder="Rechercher un article, un site, un sujet…" aria-label="Rechercher" autocomplete="off">
+      <kbd>/</kbd>
+      <button id="clearSearch" type="button" title="Effacer" aria-label="Effacer la recherche">×</button>
+      <div id="searchPanel" class="search-panel"></div>
+    </div>
+
+    <div class="top-actions">
+      <button id="discover" class="icon-btn" type="button" title="Surprends-moi" aria-label="Ouvrir un article au hasard">🎲</button>
+      <button id="theme" class="icon-btn" type="button" title="Changer de thème" aria-label="Changer de thème">☀</button>
+      <button id="actualiser" class="primary">↻ Actualiser</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="newsView">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Flux technologiques</span>
+          <h2 id="newsHeading">Actualités</h2>
+          <p id="activeFilter">Tous les articles</p>
+        </div>
+
+        <div class="count">
+          <b id="count">0 article</b>
+          <span id="updated">Pas encore actualisé</span>
+          <button id="exportFavorites" class="link-btn" type="button" title="Exporter tous les favoris, même ceux masqués par les filtres" hidden>Exporter les favoris (CSV)</button>
+          <button id="clearHistory" class="link-btn" type="button" hidden>Effacer l'historique</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div id="activeTags"></div>
+      <section id="trends" class="trends" aria-labelledby="trendsHeading" hidden>
+        <div class="trends-heading">
+          <div>
+            <span class="eyebrow">Les sujets qui reviennent</span>
+            <h3 id="trendsHeading">Tendances du jour</h3>
+          </div>
+        </div>
+        <div id="trendList" class="trend-list"></div>
+      </section>
+      <section id="articles"></section>
+
+      <button id="more" class="more">
+        Afficher plus d'articles
+      </button>
+    </div>
+
+  </main>
+
+  <div id="shortcuts" class="shortcuts" role="dialog" aria-label="Raccourcis clavier" hidden>
+    <div class="shortcuts-box">
+      <h3>Raccourcis clavier</h3>
+      <dl>
+        <dt><kbd>J</kbd> / <kbd>K</kbd> ou flèches</dt>
+        <dd>Article suivant / précédent</dd>
+        <dt><kbd>Entrée</kbd></dt>
+        <dd>Ouvrir l'article sélectionné</dd>
+        <dt><kbd>/</kbd></dt>
+        <dd>Rechercher</dd>
+        <dt><kbd>Échap</kbd></dt>
+        <dd>Fermer</dd>
+        <dt><kbd>?</kbd></dt>
+        <dd>Afficher ou masquer cette aide</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Détail de l'article">
+    <div class="modal-bg"></div>
+
+    <div class="modal-box">
+      <button id="closeModal" class="close" aria-label="Fermer">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <nav id="mobileBar" class="mobile-bar" aria-label="Navigation rapide">
+    <button id="mSearch" type="button"><span class="mi">⌕</span><span>Recherche</span></button>
+    <button type="button" data-menu="sites"><span class="mi">▤</span><span>Sources</span></button>
+    <button type="button" data-menu="categories"><span class="mi">◫</span><span>Catégories</span></button>
+    <button type="button" data-menu="filters"><span class="mi">⚙</span><span>Filtres</span></button>
+    <button id="mFavorites" type="button"><span class="mi">★</span><span>Favoris</span></button>
+  </nav>
+
+  <button id="toTop" class="to-top" type="button" title="Retour en haut" aria-label="Retour en haut">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
