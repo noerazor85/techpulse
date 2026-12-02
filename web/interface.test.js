@@ -89,7 +89,7 @@ test("navigation et filtres restent utilisables sur ordinateur et mobile", {
   const browser = await puppeteer.launch({ executablePath: navigateur, headless: true });
   t.after(() => browser.close());
 
-  for (const width of [1440, 390]) {
+  for (const width of [1440, 1024, 768, 390]) {
     const context = await browser.createBrowserContext();
     try {
       const page = await context.newPage();
@@ -110,6 +110,27 @@ test("navigation et filtres restent utilisables sur ordinateur et mobile", {
       assert.equal(await page.$eval("#articles .day-sep", (titre) => titre.textContent), "Articles épinglés");
       assert.match(await page.$eval("#articles .card h3", (titre) => titre.textContent), /Article matériel/);
       assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true);
+      assert.equal(await page.$eval("#articles", (section) => section.getAttribute("aria-labelledby")), "feedHeading");
+      const positions = await page.evaluate(() => {
+        const bounds = (selector) => {
+          const { left, right, top, bottom } = document.querySelector(selector).getBoundingClientRect();
+          return { left, right, top, bottom };
+        };
+        const trends = document.querySelector("#trends");
+        const wasHidden = trends.hidden;
+        trends.hidden = false;
+        const result = {
+          sidebar: bounds(".sidebar"),
+          topbar: bounds(".topbar"),
+          heading: bounds(".page-head"),
+          trends: bounds("#trends")
+        };
+        trends.hidden = wasHidden;
+        return result;
+      });
+      assert.ok(positions.heading.top >= positions.topbar.bottom);
+      assert.ok(positions.trends.top >= positions.heading.bottom);
+      if (width > 860) assert.ok(positions.heading.left >= positions.sidebar.right);
 
       const menu = width <= 640 ? '.mobile-bar [data-menu="sites"]' : '.menu-btn[data-menu="sites"]';
       await page.click(menu);
