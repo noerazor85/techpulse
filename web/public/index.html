@@ -12,7 +12,7 @@
       <span class="logo" aria-hidden="true">TP</span>
       <div>
         <h1>TechPulse</h1>
-        <p>Votre veille tech</p>
+        <p>L’information essentielle</p>
       </div>
     </div>
 
@@ -118,33 +118,41 @@
 
   <main>
     <div id="newsView">
-      <div class="page-head">
-        <div>
-          <span class="eyebrow">Flux technologiques</span>
-          <h2 id="newsHeading">Actualités</h2>
-          <p id="activeFilter">Tous les articles</p>
-        </div>
-
-        <div class="count">
-          <b id="count">0 article</b>
-          <span id="updated">Pas encore actualisé</span>
-          <button id="exportFavorites" class="link-btn" type="button" title="Exporter tous les favoris, même ceux masqués par les filtres" hidden>Exporter les favoris (CSV)</button>
-          <button id="clearHistory" class="link-btn" type="button" hidden>Effacer l'historique</button>
-          <p id="status" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-
-      <div id="activeTags"></div>
-      <section id="trends" class="trends" aria-labelledby="trendsHeading" hidden>
-        <div class="trends-heading">
+      <div class="dashboard-intro">
+        <div class="page-head">
           <div>
-            <span class="eyebrow">Les sujets qui reviennent</span>
-            <h3 id="trendsHeading">Tendances du jour</h3>
+            <span class="eyebrow">Votre espace de veille</span>
+            <h2 id="newsHeading">Actualités</h2>
+            <p id="activeFilter">Tous les articles</p>
+          </div>
+
+          <div class="count">
+            <b id="count">0 article</b>
+            <span id="updated">Pas encore actualisé</span>
+            <button id="exportFavorites" class="link-btn" type="button" title="Exporter tous les favoris, même ceux masqués par les filtres" hidden>Exporter les favoris (CSV)</button>
+            <button id="clearHistory" class="link-btn" type="button" hidden>Effacer l'historique</button>
+            <p id="status" role="status" aria-live="polite"></p>
           </div>
         </div>
-        <div id="trendList" class="trend-list"></div>
-      </section>
-      <section id="articles"></section>
+
+        <section id="trends" class="trends" aria-labelledby="trendsHeading" hidden>
+          <div class="trends-heading">
+            <div>
+              <span class="eyebrow">Les sujets qui reviennent</span>
+              <h3 id="trendsHeading">Tendances du jour</h3>
+            </div>
+          </div>
+          <div id="trendList" class="trend-list"></div>
+        </section>
+      </div>
+      <div id="activeTags"></div>
+      <div class="feed-heading">
+        <div>
+          <span class="eyebrow">À découvrir</span>
+          <h3 id="feedHeading">Le fil d’articles</h3>
+        </div>
+      </div>
+      <section id="articles" aria-labelledby="feedHeading"></section>
 
       <button id="more" class="more">
         Afficher plus d'articles
